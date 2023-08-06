@@ -92,6 +92,9 @@ hr{
 .one-tag-list .listing-seperator{
   color:rgb(199, 200, 206);
 }
+.one-tag-list ul li{
+  color:rgb(255, 255, 255)!important;
+}
 .one-tag-list ul li a{
   color: rgb(160, 160, 160)!important;
 }
@@ -100,7 +103,7 @@ hr{
 }
 #tag_clouds a{   /* tags 界面标签，正在寻找bug */
   background:rgb(120,97,224)!important;
-  background-image: linear-gradient(to bottom,rgb(130,93,225) 0,rgb(80,118,221))!important;
+  background-image: linear-gradient(to top,rgb(53, 56, 231) 0,rgb(80,118,221))!important;
 }
 /* dark and */
 
@@ -607,7 +610,7 @@ pre code {
 }
 @media only screen and (min-width: 768px) {
   .intro-header .post-heading h1 {
-    font-size: 55px;
+    font-size: 48px;
   }
   .intro-header .post-heading .subheading {
     font-size: 22px;
@@ -942,6 +945,9 @@ body {
     line-height: 2 !important;
   }
 }
+.one-tag-list {
+  margin-top: 30px;
+}
 .one-tag-list .tag-text {
   font-weight: 800;
   /* Hux learn from
@@ -958,7 +964,7 @@ body {
 .one-tag-list .post-preview > a .post-title {
   font-size: 16px;
   font-weight: 500;
-  margin-top: 20px;
+  margin-top: 10px;
 }
 .one-tag-list .post-preview > a .post-subtitle {
   font-size: 12px;
