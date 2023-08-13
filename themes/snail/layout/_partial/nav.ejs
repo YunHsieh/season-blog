@@ -27,7 +27,7 @@
                     
                     <% site.pages.forEach(function(page){ %>
 
-                        <% if(page.title){ %>
+                        <% if(page.title && page.title != 'Album'){ %>
                         <li>
                             <a href="<%= config.root %><%= page.path.replace('index.html', '') %>"><%= page.title %></a>
                         </li>

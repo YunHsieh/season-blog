@@ -1,46 +1,54 @@
-.photography{
-	padding: 0px;
-	display: flex;
-	display: -webkit-flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	flex-wrap: wrap;
-	align-content: space-between;
-	align-self: flex-start;
+.wrapper{
+	padding-right: 15px;
+	padding-left: 15px;
+	margin-right: auto;
+	margin-left: auto;
+    width: 95vw;
 }
-.photography::before, .photography::after{
-	display: none!important;
+.photography{
+    column-count: 1;
+    column-gap: 10px;
+    counter-reset: count;
+    width: 100%;
+    margin: 0 auto;
+}
+@media (min-width: 800px) {
+  .photography {
+    column-count: 2;
+  }
+}
+@media (min-width: 1200px) {
+  .photography {
+    column-count: 3;
+  }
+}
+@media (min-width: 1500px) {
+  .photography {
+    column-count: 4;
+  }
 }
 .photography p{
 	display: block;
-	width: 450px;
-	height: 250px;
+	width: 100%;
+	height: auto;
 	cursor: pointer;
-	margin: 0px;
-	padding: 0px;
-	margin: 20px auto;
+	margin: 0 0 -45px 0;
 	position: relative;
 	overflow: hidden;
 }
+
 .photography p img{
-	width: 100%;
-	height: 100%;
-	margin: 0px;
-	padding: 0px;
+    width: 100%;
+    height: auto;
 }
 .photography p strong{
 	display: block;
 	width: 100%;
-	height: 35px;
 	line-height: 35px;
-	margin: 0px;
 	padding: 0px 20px;
-	text-align: left;
 	background: rgba(0,0,0,0.4);
 	position: absolute;
-	bottom: 30px;
-	left: 0px;
+	bottom: 84px;
 	color: white;
 	font-size: 15px;
 	font-weight: bold;
@@ -50,15 +58,11 @@
 .photography p em{
 	display: block;
 	width: 100%;
-	height: 30px;
 	line-height: 20px;
-	margin: 0px;
 	padding: 0px 20px 10px 20px;
-	text-align: left;
 	background: rgba(0,0,0,0.4);
 	position: absolute;
-	bottom: 0px;
-	left: 0px;
+	bottom: 54px;
 	color: white;
 	font-size: 13px;
 	font-family: 'Lora', 'Times New Roman', serif!important;
@@ -69,17 +73,14 @@
 .photography p span{
 	display: block;
 	width: 100%;
-	height: 0px;
 	line-height: 0px;
-	text-align: left;
 	background: rgba(0,0,0,0.4);
 	position: absolute;
-	bottom: 0px;
-	left: 0px;
+	bottom: 54px;
+	left: 50px;
 	color: white;
 	font-size: 11px;
 	padding: 0px 20px 0px 20px;
-	margin: 0px;
 	font-weight: normal;
 	font-style: normal;
 	overflow: hidden;
@@ -87,15 +88,11 @@
 .photography p:hover strong{
 	display: block;
 	width: 100%;
-	height: 35px;
 	line-height: 35px;
-	margin: 0px;
 	padding: 0px 20px;
-	text-align: left;
 	background: rgba(0,0,0,0.4);
 	position: absolute;
-	bottom: 47px;
-	left: 0px;
+	bottom: 101px;
 	color: white;
 	font-size: 15px;
 	font-weight: bold;
@@ -105,15 +102,11 @@
 .photography p:hover em{
 	display: block;
 	width: 100%;
-	height: 20px;
 	line-height: 20px;
-	margin: 0px;
 	padding: 0px 20px;
-	text-align: left;
 	background: rgba(0,0,0,0.4);
 	position: absolute;
-	bottom: 27px;
-	left: 0px;
+	bottom: 81px;
 	color: white;
 	font-size: 13px;
 	font-family: 'Lora', 'Times New Roman', serif!important;
@@ -124,17 +117,14 @@
 .photography p:hover span{
 	display: block;
 	width: 100%;
-	height: 27px;
 	line-height: 15px;
-	text-align: left;
 	background: rgba(0,0,0,0.4);
 	position: absolute;
-	bottom: 0px;
+	bottom: 54px;
 	left: 0px;
 	color: white;
 	font-size: 11px;
 	padding: 2px 20px 10px 20px;
-	margin: 0px;
 	font-weight: normal;
 	font-style: normal;
 	overflow: hidden;

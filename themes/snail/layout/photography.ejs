@@ -1,9 +1,224 @@
 ---
-layout: layout
+layout: photo
 ---
+<style type="text/css">
+    header.photo-header {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('<%= config.root %>img/gallery/header-bg.jpg ');
+        width: 100%;
+        height: 100vh;
+    }
+    .gallery.sunset {
+        background: url('<%= config.root %>img/gallery/sunset.jpg') 50% 80% no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    .gallery.tree {
+        background: url('<%= config.root %>img/gallery/tree.jpg') 50% 5% no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    .gallery.road {
+        background: url('<%= config.root %>img/gallery/road.jpg') 50% 40% no-repeat;
+        background-size: 100% auto;
+        background-attachment: fixed;
+    }
+    .gallery.mountain {
+        background: url('<%= config.root %>img/gallery/mountain.jpg') 100% 80% no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    .gallery.waterfall {
+        background: url('<%= config.root %>img/gallery/waterfall.jpg') 100% 10% no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    .gallery.sky {
+        background: url('<%= config.root %>img/gallery/sky.jpg') 100% 40% no-repeat;
+        background-size: 100% 100%;
+        background-attachment: fixed;
+    }
+    .gallery.sea {
+        background: url('<%= config.root %>img/gallery/sea.jpg') 70% 50% no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+    .gallery.photograph {
+        background: url('<%= config.root %>img/gallery/photograph.jpg') 70% 60% no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+    }
+</style>
+
 <!-- Main Content -->
-<div class="container">
-    <div class="row provisional_notice photography">
-        <%- page.content || body %>
+<header class="photo-header" >
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="site-heading">
+                    <h1><%= page.title || config.title %></h1>
+                    <span id="subdusi" class="subheading">I have a dream. <br>Travel alone and find myself.</span>
+                </div>
+            </div>
+        </div>
+        <div class="entry">
+            <a href='<%= config.root %>album'>Album Collection >>></a>
+        </div>
     </div>
-</div>
+</header>
+
+<article>
+    <div class="gallery sunset">
+        <div class="wordbox left">
+            <h1>Sunset</h1>
+            <span class="subtitle">夕陽</span>
+            <br>
+            <h3>
+                日落時的天空<br>
+                是世上最不可思議的風景<br>
+                <br>
+                每當夕陽出現時<br>
+                天空總會換上不同顏色的襯衣<br>
+                <br>
+                再好的相機也無法像眼睛一樣<br>
+                將五彩的天空收進心底
+            </h3>
+            <div class="label">
+                <span class="badge">象鼻岩</span>
+            </div>
+        </div>
+    </div>
+    <div class="gallery tree">
+        <div class="wordbox right">
+            <h1>Tree</h1>
+            <span class="subtitle">樹木</span>
+            <br>
+            <h3>
+                如果有來生<br>
+                要做一棵樹<br>
+                站成永恆<br>
+                沒有悲歡的姿勢<br>
+                <br>
+                一半在塵土裡安詳<br>
+                一半在風裡飛揚<br>
+                一半灑落蔭涼<br>
+                一半沐浴陽光<br>
+                <br>
+                非常沉默，非常驕傲<br>
+                從不依靠，從不尋找<br>
+                <br>
+                ——三毛
+            </h3>
+            <div class="label">
+                <span class="badge">拉拉山巨木群</span>
+            </div>
+        </div>
+    </div>
+    <div class="gallery mountain">
+        <div class="wordbox left">
+            <h1>Mountain</h1>
+            <span class="subtitle">山脈</span>
+            <br>
+            <h3>
+                山帶給人的感覺是平靜 <br>
+                是一望無際的廣闊 <br>
+                <br>
+                「覺得自己渺小的時候 煩惱也跟著變小了」 <br>
+                <br>
+                山總是能給我這種力量
+            </h3>
+            <div class="label">
+                <span class="badge">無耳茶壺山</span>
+            </div>
+        </div>
+    </div>
+    <div class="gallery road">
+        <div class="wordbox right">
+            <h1>Road</h1>
+            <span class="subtitle">路途</span>
+            <br>
+            <h3>
+                人生總有一段路<br>
+                你得一個人走<br>
+                自己走一段路<br>
+                或許辛苦 可能受挫<br>
+                但最終會有所收穫<br>
+                <br>
+                「自己選的路 跪著也要走完」
+            </h3>
+            <div class="label">
+                <span class="badge">忘憂谷步道</span>
+            </div>
+        </div>
+    </div>
+    <div class="gallery waterfall">
+        <div class="wordbox left">
+            <h1>Waterfall</h1>
+            <span class="subtitle">瀑布</span>
+            <br>
+            <h3>
+                水流 對懸崖無所畏懼 <br>
+                所以能夠唱出氣勢滂礡的生命之歌<br>
+                <br>
+                當水跨過懸崖峭壁<br>
+                才顯得格外雄偉壯觀<br>
+                <br>
+                面對困難時 不妨想想<br>
+                水流是如何變成瀑布的
+            </h3>
+            <div class="label">
+                <span class="badge">平溪瀑布</span>
+            </div>
+        </div>
+    </div>
+    <div class="gallery sky">
+        <div class="wordbox right">
+            <h1>Sky</h1>
+            <span class="subtitle">天空</span>
+            <br>
+            <h3>
+                如果難過了<br>
+                就抬頭看天空吧<br>
+                它那麼遼闊<br>
+                一定能包容你所有的委屈
+            </h3>
+            <div class="label">
+                <span class="badge">on the air</span>
+            </div>
+        </div>
+    </div>
+    <div class="gallery photograph">
+        <div class="wordbox left">
+            <h1>Photograph</h1>
+            <span class="subtitle">攝影</span>
+            <br>
+            <h3>
+                用不同的角度看世界<br>
+                <br>
+                <br>
+                World is a mirror,<br>
+                it laughs when you laugh.
+            </h3>
+            <div class="label">
+                <span class="badge">太平山國家公園</span>
+            </div>
+        </div>
+    </div>
+    <div class="gallery sea">
+        <div class="wordbox right">
+            <h1>Sea</h1>
+            <span class="subtitle">海洋</span>
+            <br>
+            <h3>
+                溪水急著要流向海洋<br>
+                浪潮卻渴望重回土地<br>
+                <br>
+                世界可以沒有人類<br>
+                但人類不能沒有世界<br>
+
+            </h3>
+            <div class="label">
+                <span class="badge">和平島</span>
+            </div>
+        </div>
+    </div>
+</article>
