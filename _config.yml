@@ -11,7 +11,7 @@ timezone:
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: http://10.4.2.234:4000       # Note: don't forget to modify the CNAME file to your url
+url: https://iseason.net       # Note: don't forget to modify the CNAME file to your url
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
@@ -19,9 +19,9 @@ permalink_defaults:
 #Custom Setting Start
 
 # Site settings
-SEOTitle: season-notebook
+SEOTitle: Season Notebook
 email: season.wang.06@gmail.com
-description: "A hexo theme"
+description: "Season 的個人部落格"
 keyword: "blog, travel, photography, technical"
 header-img: img/header_img/home-bg.jpg
 # signature: true #show signature
