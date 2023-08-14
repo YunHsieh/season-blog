@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@700&display=swap');
+
 .photo-header {
     background: no-repeat center center;
     background-color: #808080;
@@ -26,12 +28,12 @@
 }
 
 .photo-header .site-heading h1 {
-    margin-top: 70px;
+    margin-top: 10vh;
     font-size: 50px;
 }
 @media only screen and (min-width: 768px) {
   .photo-header .site-heading h1 {
-    font-size: 80px;
+    font-size: 70px;
   }
 }
 
@@ -39,8 +41,9 @@
     line-height: 1.5;
     font-size: 18px;
     display: block;
-    font-weight: 500;
-    margin: 30px 0 0;
+    margin: 40px 0 0;
+    font-family: 'Kalam', cursive;
+    letter-spacing: 1px;
 }
 @media only screen and (min-width: 768px) {
   .photo-header .subheading {
@@ -132,9 +135,7 @@
     padding-top: 70px;
 }
 .gallery .badge {
-    display: inline-block;
-    padding: 5px 7px;
-    font-size: 14px;
+    font-size: 12px;
     border-radius: 5px;
     text-align: center;
     color: #000000;
