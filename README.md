@@ -1,63 +1,75 @@
-# Season's Notebook
+# Welcome to your Lovable project
 
-Fork from [hexo-theme-snail](https://github.com/dusign/hexo-theme-snail)
+## Project info
 
-## Quick Start
-### Install Hexo
-```bash
-$ npm install hexo-cli -g
+**URL**: https://lovable.dev/projects/9e921b94-469f-433d-8cdd-cfef16c7af8c
+
+## How can I edit this code?
+
+There are several ways of editing your application.
+
+**Use Lovable**
+
+Simply visit the [Lovable Project](https://lovable.dev/projects/9e921b94-469f-433d-8cdd-cfef16c7af8c) and start prompting.
+
+Changes made via Lovable will be committed automatically to this repo.
+
+**Use your preferred IDE**
+
+If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+
+The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+
+Follow these steps:
+
+```sh
+# Step 1: Clone the repository using the project's Git URL.
+git clone <YOUR_GIT_URL>
+
+# Step 2: Navigate to the project directory.
+cd <YOUR_PROJECT_NAME>
+
+# Step 3: Install the necessary dependencies.
+npm i
+
+# Step 4: Start the development server with auto-reloading and an instant preview.
+npm run dev
+
+npm run deploy:s3
 ```
 
-### Setup blog
-```bash
-$ hexo init blog
-```
+**Edit a file directly in GitHub**
 
-### Installation Theme
-```bash
-$ cd blog
-$ rm -rf source
-$ rm -rf scaffolds
-$ rm _config.yml package.json README.md LICENSE
-$ git clone https://github.com/dusign/hexo-theme-snail.git
-$ mv ./hexo-theme-snail/snail ./themes
-$ mv ./hexo-theme-snail/* ./
-$ npm install
-```
+- Navigate to the desired file(s).
+- Click the "Edit" button (pencil icon) at the top right of the file view.
+- Make your changes and commit the changes.
 
-### Install Mathjax
-To install Mathjax, please click https://www.dusign.net/2019/10/14/Hexo-Configuration/ for a detailed tutorial.
+**Use GitHub Codespaces**
 
-### Install WordCount
-```
-npm install hexo-wordcount --save
-```
-See https://github.com/willin/hexo-wordcount for detailed configuration method.
+- Navigate to the main page of your repository.
+- Click on the "Code" button (green button) near the top right.
+- Select the "Codespaces" tab.
+- Click on "New codespace" to launch a new Codespace environment.
+- Edit files directly within the Codespace and commit and push your changes once you're done.
 
-### Start the Server
-```bash
-$ hexo generate
-$ hexo server
-```
+## What technologies are used for this project?
 
-### Search
-run `$ npm install hexo-generator-search --save`
-then add the follow configure to `_config.yml`
-```yml
-## Search
-search:
-  enable: true
-  path: search.xml
-  field: post
-  content: true
-```
-- path - file path. By default is search.xml . If the file extension is .json, the output format will be JSON. Otherwise XML format file will be exported.
-- field - the search scope you want to search, you can chose:
-  - post (Default) - will only covers all the posts of your blog.
-  - page - will only covers all the pages of your blog.
-  - all - will covers all the posts and pages of your blog.
-- content - whether contains the whole content of each article. If false, the generated results only cover title and other meta info without mainbody. By default is true.
+This project is built with:
 
-### Error and Solutions
-- run `hexo deploy` with "ERROR Deployer not found: git"
-solution: `npm install --save hexo-deployer-git`
+- Vite
+- TypeScript
+- React
+- shadcn-ui
+- Tailwind CSS
+
+## How can I deploy this project?
+
+Simply open [Lovable](https://lovable.dev/projects/9e921b94-469f-433d-8cdd-cfef16c7af8c) and click on Share -> Publish.
+
+## Can I connect a custom domain to my Lovable project?
+
+Yes, you can!
+
+To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+
+Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
