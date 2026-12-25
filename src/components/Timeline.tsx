@@ -33,7 +33,15 @@ const Timeline = ({ items }: TimelineProps) => {
                 index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
               } flex-col md:flex-row`}
               style={{ animationDelay: `${index * 0.1}s` }}
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedItem(item)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedItem(item);
+                }
+              }}
             >
               {/* Timeline dot - adjusted for mobile */}
               <div className="md:absolute md:left-1/2 md:transform md:-translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background shadow-lg group-hover:scale-125 transition-smooth z-10 mb-4 md:mb-0 mx-auto md:mx-0" />

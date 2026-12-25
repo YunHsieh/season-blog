@@ -87,8 +87,13 @@ export const fetchNotes = createAsyncThunk<Note[], void, { rejectValue: { messag
     'notes/fetchNotes',
     async (_, { rejectWithValue }) => {
       try {
-        const { data } = await api.get<Note[]>('/api/v1/notes');
-            // @ts-ignore
+          const { data } = await api.get<{ data?: Note[] }>('/api/v1/notes');
+          if (!Array.isArray(data?.data)) {
+              return rejectWithValue({
+                  message: 'The server sent an unexpected answer.',
+                  type: 'server'
+              });
+          }
           return data.data;
       } catch (err) {
           const error = err as AxiosError<{ message?: string }>;

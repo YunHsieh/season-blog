@@ -89,7 +89,7 @@ const Home = () => {
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
           <div className="mb-8">
             <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-primary flex items-center justify-center shadow-glow animate-glow">
-              <img src="./static/avatar.png" className="img-style"/>
+              <img src="/static/avatar-256.png" alt="Season Wang" className="img-style"/>
             </div>
             <h1 className="text-4xl md:text-6xl font-light mb-6 animate-slide-up">
               Hi, I'm{" "}
@@ -106,31 +106,27 @@ const Home = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-slide-up" style={{ animationDelay: "0.6s" }}>
-            <Link to="/about">
-              <Button variant="outline" size="lg" className="transition-smooth hover:bg-accent">
-                View My Work
-              </Button>
-            </Link>
-            <Link to="/notes">
-              <Button size="lg" className="gradient-primary shadow-glow hover:shadow-elegant transition-smooth">
-                Read My Notes
-              </Button>
-            </Link>
+            <Button asChild variant="outline" size="lg" className="transition-smooth hover:bg-accent">
+              <Link to="/about">View My Work</Link>
+            </Button>
+            <Button asChild size="lg" className="gradient-primary shadow-glow hover:shadow-elegant transition-smooth">
+              <Link to="/notes">Read My Notes</Link>
+            </Button>
           </div>
 
           <div className="flex items-center justify-center gap-6 animate-slide-up" style={{ animationDelay: "0.8s" }}>
-            <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth">
-              <a href="https://github.com/season06" target="_blank" rel="noopener noreferrer">
+            <Button asChild variant="ghost" size="icon" className="hover:text-primary transition-smooth">
+              <a href="https://github.com/season06" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <FontAwesomeIcon icon={faGithub} />
               </a>
             </Button>
-            <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth">
-              <a href="https://www.linkedin.com/in/season-wang/" target="_blank" rel="noopener noreferrer">
+            <Button asChild variant="ghost" size="icon" className="hover:text-primary transition-smooth">
+              <a href="https://www.linkedin.com/in/season-wang/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <FontAwesomeIcon icon={faLinkedin} />
               </a>
             </Button>
-            <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth">
-              <a href="https://season-wang.medium.com/" target="_blank" rel="noopener noreferrer">
+            <Button asChild variant="ghost" size="icon" className="hover:text-primary transition-smooth">
+              <a href="https://season-wang.medium.com/" target="_blank" rel="noopener noreferrer" aria-label="Medium">
                 <FontAwesomeIcon icon={faMedium} />
               </a>
             </Button>

@@ -1,100 +1,64 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { FileText, Folder, FolderOpen, Search, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
-import mermaid from 'mermaid';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import { useAppDispatch } from '../hooks/useAppDispatch';
 import { useAppSelector } from '../hooks/useAppSelector';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { listHeadings } from '@/lib/headings';
 import { fetchNotes, Note } from '../store/slices/notesSlice';
-import {format, parseISO} from "date-fns";
+import { format, isValid, parseISO } from "date-fns";
+
+const formatDate = (value: string) => {
+  const date = parseISO(value ?? "");
+  return isValid(date) ? format(date, "yyyy-MM-dd HH:mm:ss") : "";
+};
 
 const Notes = () => {
   const dispatch = useAppDispatch();
   const { notes, loading, error } = useAppSelector((state) => state.notes);
-  
-  console.log('Notes state:', { notes, loading, error, notesType: typeof notes, isArray: Array.isArray(notes) });
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useIsMobile();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedNote, setSelectedNote] = useState<Note | null>(null);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  
-  const [expandedFolders, setExpandedFolders] = useState<Record<string, boolean>>({});
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Until the reader opens or closes the sidebar, it is closed on phones only.
+  const [sidebarChoice, setSidebarCollapsed] = useState<boolean | null>(null);
+  const sidebarCollapsed = sidebarChoice ?? isMobile;
+  const [closedFolders, setClosedFolders] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     dispatch(fetchNotes());
-
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: 'dark',
-      securityLevel: 'loose',
-      look: 'handDrawn',
-    });
-
-    const checkMobile = () => {
-      const mobile = window.innerWidth < 768;
-      setIsMobile(mobile);
-      setSidebarCollapsed(mobile); // Auto-collapse on mobile
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
   }, [dispatch]);
 
-  useEffect(() => {
-    const notesArray = Array.isArray(notes) ? notes : [];
-    if (notesArray.length > 0 && !selectedNote) {
-      setSelectedNote(notesArray[0]);
-    }
-  }, [notes, selectedNote]);
+  const selectedNote = notes.find((note) => note.id === selectedId) ?? notes[0] ?? null;
 
-  useEffect(() => {
-    // Initialize all folders as expanded by default
-    const categories = Object.keys(groupedNotes);
-    if (categories.length > 0) {
-      const initialExpanded = categories.reduce((acc, category) => {
-        acc[category] = true; // Set all folders to be expanded by default
-        return acc;
-      }, {} as Record<string, boolean>);
-      setExpandedFolders(initialExpanded);
-    }
-  }, [notes]);
+  const query = searchQuery.trim().toLowerCase();
+  const groupedNotes = notes
+    .filter((note) =>
+      [note.title, note.category, note.content].some((text) => text?.toLowerCase().includes(query))
+    )
+    .reduce((acc, note) => {
+      (acc[note.category] ??= []).push(note);
+      return acc;
+    }, {} as Record<string, Note[]>);
 
+  const tableOfContents = useMemo(
+    () => (selectedNote ? listHeadings(selectedNote.content) : []),
+    [selectedNote]
+  );
 
-  // Group notes by category - ensure notes is an array
-  const notesArray = Array.isArray(notes) ? notes : [];
-  const groupedNotes = notesArray.reduce((acc, note) => {
-    if (!acc[note.category]) {
-      acc[note.category] = [];
-    }
-    acc[note.category].push(note);
-    return acc;
-  }, {} as Record<string, Note[]>);
-
-
-  const generateTOC = (content: string) => {
-    const headings = content.match(/^#{1,6}\s+(.+)$/gm) || [];
-    return headings.map((heading, index) => {
-      const level = heading.match(/^#+/)?.[0].length || 1;
-      const text = heading.replace(/^#+\s+/, '');
-      const id = text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
-      return { level, text, id, index };
-    });
+  const selectNote = (note: Note) => {
+    setSelectedId(note.id);
+    if (isMobile) setSidebarCollapsed(true);
+    window.scrollTo(0, 0);
   };
-
-  const tableOfContents = selectedNote ? generateTOC(selectedNote.content) : [];
 
   const toggleFolder = (folderName: string) => {
-    setExpandedFolders(prev => ({
-      ...prev,
-      [folderName]: !prev[folderName]
-    }));
+    setClosedFolders((prev) => ({ ...prev, [folderName]: !prev[folderName] }));
   };
-
-
 
   if (loading) {
     return (
@@ -157,6 +121,7 @@ const Notes = () => {
             variant="ghost"
             size="sm"
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            aria-label={sidebarCollapsed ? "Open the note list" : "Close the note list"}
             className="h-6 w-6 md:h-8 md:w-8 p-0 shrink-0"
           >
             {sidebarCollapsed ? <ChevronRight className="h-3 w-3 md:h-4 md:w-4" /> : <ChevronLeft className="h-3 w-3 md:h-4 md:w-4" />}
@@ -168,6 +133,7 @@ const Notes = () => {
               <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Search notes..."
+                aria-label="Search notes"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -178,6 +144,9 @@ const Notes = () => {
 
         <ScrollArea className="flex-1">
           <div className={`${sidebarCollapsed ? 'p-2' : 'p-4'}`}>
+            {query && Object.keys(groupedNotes).length === 0 && !sidebarCollapsed && (
+              <p className="text-sm text-muted-foreground">No notes match your search.</p>
+            )}
             {Object.entries(groupedNotes).map(([category, notesList]) => (
               <div key={category} className="mb-6">
                 {!sidebarCollapsed && (
@@ -185,13 +154,13 @@ const Notes = () => {
                     {category}
                   </h3>
                 )}
-                <Collapsible open={expandedFolders[category]} onOpenChange={() => toggleFolder(category)}>
+                <Collapsible open={!closedFolders[category]} onOpenChange={() => toggleFolder(category)}>
                   <div className="mb-3">
                     <CollapsibleTrigger asChild>
                       <div className={`flex items-center gap-2 p-2 hover:bg-accent rounded-lg transition-smooth cursor-pointer ${
                         sidebarCollapsed ? 'justify-center' : ''
                       }`}>
-                        {expandedFolders[category] ? (
+                        {!closedFolders[category] ? (
                           <FolderOpen size={16} className="text-primary" />
                         ) : (
                           <Folder size={16} className="text-primary" />
@@ -207,7 +176,7 @@ const Notes = () => {
                           className={`w-full h-auto p-3 text-left ${
                             sidebarCollapsed ? 'px-2 justify-center' : 'justify-start'
                           }`}
-                          onClick={() => setSelectedNote(note)}
+                          onClick={() => selectNote(note)}
                         >
                           {sidebarCollapsed ? (
                             <FileText size={16} />
@@ -216,7 +185,7 @@ const Notes = () => {
                               <div className="text-sm font-medium truncate">{note.title}</div>
                               <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                                 <Calendar size={12} />
-                                <span>{format(parseISO(note.created), 'yyyy-MM-dd HH:mm:ss')}</span>
+                                <span>{formatDate(note.created)}</span>
                               </div>
                             </div>
                           )}
@@ -237,6 +206,7 @@ const Notes = () => {
           variant="outline"
           size="sm"
           onClick={() => setSidebarCollapsed(false)}
+          aria-label="Open the note list"
           className="fixed top-20 left-4 z-30 bg-background shadow-md"
         >
           <ChevronRight className="h-4 w-4" />
@@ -252,7 +222,7 @@ const Notes = () => {
                 <div className="mb-8">
                   <h1 className="text-3xl font-bold mb-2">{selectedNote.title}</h1>
                   <div className="flex items-center gap-4 text-muted-foreground text-sm">
-                    <span>{format(parseISO(selectedNote.updated), 'yyyy-MM-dd HH:mm:ss')}</span>
+                    <span>{formatDate(selectedNote.updated)}</span>
                     <span>•</span>
                     <span>{selectedNote.category}</span>
                   </div>

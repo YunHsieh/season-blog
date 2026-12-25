@@ -10,7 +10,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub, faLinkedin, faMedium } from '@fortawesome/free-brands-svg-icons'
 
 const About = () => {
-  const [selectedSkill, setSelectedSkill] = useState<any>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const copyToClipboard = async (text: string, fieldName: string) => {
@@ -195,7 +194,7 @@ const About = () => {
             <Card className="p-6 mb-6 animate-slide-in-left">
               <div className="text-center mb-6">
                 <div className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-primary flex items-center justify-center shadow-glow">
-                  <img src="./static/avatar.png" className="img-style"/>
+                  <img src="/static/avatar-256.png" alt="Season Wang" className="img-style"/>
                 </div>
                 <h2 className="text-2xl font-bold">Season Wang</h2>
                 <p className="text-muted-foreground">DevOps Engineer</p>
@@ -203,18 +202,18 @@ const About = () => {
 
               <div className="space-y-3 mb-6">
                 <div className="flex items-center justify-center gap-6 animate-slide-up" style={{ animationDelay: "0.8s" }}>
-                  <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth">
-                    <a href="https://github.com/season06" target="_blank" rel="noopener noreferrer">
+                  <Button asChild variant="ghost" size="icon" className="hover:text-primary transition-smooth">
+                    <a href="https://github.com/season06" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                       <FontAwesomeIcon icon={faGithub} />
                     </a>
                   </Button>
-                  <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth">
-                    <a href="https://www.linkedin.com/in/season-wang/" target="_blank" rel="noopener noreferrer">
+                  <Button asChild variant="ghost" size="icon" className="hover:text-primary transition-smooth">
+                    <a href="https://www.linkedin.com/in/season-wang/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                       <FontAwesomeIcon icon={faLinkedin} />
                     </a>
                   </Button>
-                  <Button variant="ghost" size="icon" className="hover:text-primary transition-smooth">
-                    <a href="https://season-wang.medium.com/" target="_blank" rel="noopener noreferrer">
+                  <Button asChild variant="ghost" size="icon" className="hover:text-primary transition-smooth">
+                    <a href="https://season-wang.medium.com/" target="_blank" rel="noopener noreferrer" aria-label="Medium">
                       <FontAwesomeIcon icon={faMedium} />
                     </a>
                   </Button>
@@ -474,9 +473,7 @@ const About = () => {
                       
                       {/* Content */}
                       <div className="flex-1 pb-8">
-                        <Dialog>
-                          <DialogTrigger asChild>
-                            <div className="cursor-pointer hover:bg-accent p-4 rounded-lg transition-colors">
+                            <div className="p-4">
                               <div className="flex items-start justify-between mb-2">
                                 <h4 className="text-lg font-semibold">{job.university}</h4>
                                 <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -493,9 +490,6 @@ const About = () => {
                                 </div>
                               </div>
                             </div>
-                          </DialogTrigger>
-                          
-                        </Dialog>
                       </div>
                     </div>
                   </div>

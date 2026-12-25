@@ -9,7 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy:s3": "npm run build && aws s3 sync dist/ s3://blog-yun-prod --delete"
+    "deploy:s3": "npm run build && aws s3 sync dist/ s3://${DEPLOY_BUCKET:?set DEPLOY_BUCKET to the bucket of this site} --delete"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",

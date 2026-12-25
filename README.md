@@ -35,7 +35,8 @@ npm i
 # Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 
-npm run deploy:s3
+# Step 5: Publish. --delete removes everything else in the bucket, so name the right one.
+DEPLOY_BUCKET=<BUCKET_NAME> npm run deploy:s3
 ```
 
 **Edit a file directly in GitHub**

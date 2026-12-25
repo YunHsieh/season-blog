@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,17 +9,19 @@ import { Provider as ReduxProvider } from "react-redux";
 import { store } from "./store/store";
 import Navigation from "./components/Navigation";
 import Home from "./pages/Home";
-import Notes from "./pages/Notes";
 import About from "./pages/About";
 import Tools from "./pages/Tools";
 import NotFound from "./pages/NotFound";
+
+// Markdown, math and code colours are heavy, and only this page needs them.
+const Notes = lazy(() => import("./pages/Notes"));
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <ReduxProvider store={store}>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="root" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
         <TooltipProvider>
           <Toaster />
           <Sonner />
@@ -27,7 +30,14 @@ const App = () => (
               <Navigation />
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/notes" element={<Notes />} />
+                <Route
+                  path="/notes"
+                  element={
+                    <Suspense fallback={<div className="min-h-screen" />}>
+                      <Notes />
+                    </Suspense>
+                  }
+                />
                 <Route path="/about" element={<About />} />
                 <Route path="/tools" element={<Tools />} />
                 <Route path="*" element={<NotFound />} />

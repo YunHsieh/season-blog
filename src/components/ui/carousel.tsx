@@ -109,6 +109,8 @@ const Carousel = React.forwardRef<
         return
       }
 
+      // The first position has to be read once; later ones arrive as events.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)
