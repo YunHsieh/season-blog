@@ -29,6 +29,16 @@ layout: layout
                     <% } %>
                 </ul>
 
+                <% if (config.friends) { %>
+                <div class="post-friends" style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(128,128,128,0.2);font-size:14px;">
+                    <span style="opacity:0.75;margin-right:10px;"><%= locale_of() === 'en' ? 'Friends & useful tools:' : '友站與實用工具：' %></span>
+                    <% (locale_of() === 'en' && config.friends_en || config.friends).forEach(function(friend, idx){ %>
+                        <% if (idx > 0) { %><span style="opacity:0.4;margin:0 6px;">·</span><% } %>
+                        <a href="<%= friend.href %>" target="_blank" rel="noopener" data-friend><%= friend.title %></a>
+                    <% }); %>
+                </div>
+                <% } %>
+
                 <!-- tip start -->
                 <% if(config['tip']['enable'] && (config['tip']['content'] != '')){ %>
                 <div class="comment_notes_blank"></div>
@@ -142,7 +152,7 @@ layout: layout
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@4.3.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',

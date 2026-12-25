@@ -3,8 +3,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="baidu-site-verification" content="093lY4ziMu" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-    <meta name="description" content="<%= page.summary || (page.__post && page.description) || config.description %>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <% if (page.noindex) { %><meta name="robots" content="noindex,follow"><% } %>
+    <% const meta_desc = (page.summary || (page.description && String(page.description).replace(/\s+/g, ' ').trim()) || config.description); %>
+    <% const raw_og = page['header-img'] || config['header-img']; const meta_img = /^https?:\/\//.test(raw_og) ? raw_og : (config.url.replace(/\/$/, '') + config.root + raw_og.replace(/^\//, '')); %>
+    <meta name="description" content="<%= meta_desc %>">
     <meta name="keyword"  content="<%= config.keyword %>">
     <link rel="shortcut icon" href="<%= config.root %>img/avatar.jpg">
     <!-- Place this tag in your head or just before your close body tag. -->
@@ -23,10 +26,10 @@
     <meta property="og:type" content="<%= page.__post ? 'article' : 'website' %>">
     <meta property="og:site_name" content="<%= config.title %>">
     <meta property="og:title" content="<%= page.title || config.title %>">
-    <meta property="og:description" content="<%= page.summary || (page.__post && page.description) || config.description %>">
+    <meta property="og:description" content="<%= meta_desc %>">
     <meta property="og:url" content="<%= page_url() %>">
     <meta property="og:locale" content="<%= og_locale() %>">
-    <meta property="og:image" content="<%= config.url + config.root + config['header-img'] %>">
+    <meta property="og:image" content="<%= meta_img %>">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json"><%- json_ld() %></script>
 
@@ -63,8 +66,6 @@
     <%- css('css/signature') %>
 
     <%- css('css/fonts.googleapis.css') %>
-
-    <link rel="stylesheet" href="//cdn.bootcss.com/font-awesome/4.3.0/css/font-awesome.min.css">
 
     <!-- ga & ba script hoook -->
     <script></script>

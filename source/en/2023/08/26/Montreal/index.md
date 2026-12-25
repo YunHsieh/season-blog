@@ -5,7 +5,7 @@ catalog: true
 date: 2023-08-26 00:00:00
 subtitle: A master's student who did not want to graduate yet and went on exchange instead
 description: "What four months as an exchange student at Polytechnique Montréal were like: finding a room and avoiding rental scams, phone plans, a bank account, tax and tips, winter clothes, transport, courses and joining a lab."
-header-img: https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/background.jpg
+header-img: https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/background.jpg
 locale: en
 pair: montreal
 ---
@@ -32,8 +32,8 @@ Housing was the most troublesome part of the whole trip. PolyMTL does not guaran
 
 I was very lucky: the landlord I got in touch with is Taiwanese. They were willing to rent short term, and the price was far below what I expected: 900 CAD a month, including water, electricity, internet and heating. The room had its own bathroom, wardrobe, washer and dryer, small kitchen and bed, and the lobby downstairs was nicely decorated. I was very comfortable there.
 
-<img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/dom_lobby.jpg" alt="Lobby of my apartment building" width="400"/>
-<img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/dom.jpg" alt="My room in Montreal" width="400"/>
+<img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/dom_lobby.jpg" alt="Lobby of my apartment building" width="400" height="300" loading="lazy" decoding="async"/>
+<img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/dom.jpg" alt="My room in Montreal" width="400" height="300" loading="lazy" decoding="async"/>
 
 > Things to consider when looking for a room:
 1. Location: how far is it from school, and is transport convenient (close to a metro station or bus stop)?
@@ -88,7 +88,7 @@ Before I came to Canada I underestimated the power of **tax** and **tips**. Mont
 
 I strongly recommend bringing an electric cooking pot, seasonings (salt, sugar, soy sauce, vinegar, oil) and food you like. Ingredients from local supermarkets are quite cheap, and cooking saved me a lot of money.
 
-<img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/food_bar.jpg" alt="A restaurant in Montreal" width="400"/>
+<img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/food_bar.jpg" alt="A restaurant in Montreal" width="400" height="300" loading="lazy" decoding="async"/>
 
 ### ★ Clothes and weather
 Montreal is still hot in September, with a big difference between day and night. Now and then heavy rain makes it feel like autumn. At the end of October it starts to get cold, and the temperature suddenly drops to around 5 degrees Celsius. The first snow fell in early November.
@@ -99,7 +99,7 @@ Buildings are heated, so I wore short sleeves at home. I brought three sets of s
 
 You can also buy winter clothes when you get there: there are many styles of coats, windproof jackets, non-slip boots and snow boots, with very good prices at the end of the season, on Black Friday and at Christmas. So do not bring too many clothes. There is a good chance you will buy a lot of things you like and then worry about how to take them home.
 
-<img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/snow.jpg" alt="Snow in Montreal" width="400"/>
+<img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/snow.jpg" alt="Snow in Montreal" width="400" height="300" loading="lazy" decoding="async"/>
 
 ### ★ Insurance
 All international students are automatically enrolled in a **health insurance plan**, as Quebec's immigration rules require. Around the end of October the school sends you the bill (324 CAD), which you can pay at school or through a local bank.
@@ -112,13 +112,13 @@ So before coming to Canada I only bought travel insurance, to be covered if a fl
 - Metro and bus (OPUS card)
     Once you have your student ID, you can buy an OPUS card at the STM Studio and load four months of passes (226 CAD) at the counter of any metro station. Then you can take the metro and bus as often as you like.
     Note: a pass starts on the first day of a month. If you buy it on 27 August, it starts on 1 September.
-    <img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/metro.jpg" alt="Montreal metro" width="400"/>
+    <img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/metro.jpg" alt="Montreal metro" width="400" height="300" loading="lazy" decoding="async"/>
 
 - Bixi shared bikes (https://bixi.com/)
     Bixi is like YouBike in Taiwan. I had a membership for two months, at about 20 CAD a month. The app is very handy: you see at a glance where the stations are and how many bikes or free docks they have, and you rent a bike by scanning a QR code.
 
     My room was some way from the metro station, so cycling saved me a lot of commuting time. Some sights are also a little far from the metro, and because Bixi has so many stations, you can get almost anywhere by bike. I especially loved riding through the streets and parks in autumn, when the maple leaves turned red, watching them fall in the wind. It was all so pleasant.
-    <img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/bixi.jpg" alt="Bixi shared bikes" width="400"/>
+    <img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/bixi.jpg" alt="Bixi shared bikes" width="400" height="300" loading="lazy" decoding="async"/>
 
 - Renting a car
     If you are thinking about a road trip, get an international driving permit in Taiwan before you leave. Note that some rental platforms only rent to people aged 23 or older.
@@ -145,7 +145,7 @@ For everyday shopping I mostly bought ingredients at the Chinese supermarket 興
 
 ## 🚩 Polytechnique Montréal
 
-<img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/polymtl.jpg" alt="Polytechnique Montréal" width="400"/>
+<img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/polymtl.jpg" alt="Polytechnique Montréal" width="400" height="300" loading="lazy" decoding="async"/>
 
 ### About the school
 Polytechnique Montréal (PolyMTL) is one of Canada's leading engineering schools. It is the engineering school of the Université de Montréal, but it runs itself and is much like an independent university. Most teaching is in French, but the courses for exchange students are all in English.
@@ -175,7 +175,7 @@ These are the courses I took:
     To take two fewer courses, I went through the faculty pages on the school website and looked at each professor's field, hoping to join a project in someone's lab. I was very lucky: the research area of Professor [Heng Li](https://www.polymtl.ca/expertises/en/li-heng) fits my master's thesis well. I emailed the professor in mid-July with a short description of my motivation and my thesis, and attached my CV. We soon had an online meeting, and the professor agreed to let me join the lab.
     The professor asked whether I wanted to go into research or industry after graduating. I said I wanted to start working right away, so I was placed in a team to help with a project already in development. (No research and no paper to write, for which I was very grateful.)
 
-<img src="https://iseason-images.s3.ap-northeast-1.amazonaws.com/2023-08-26-Montreal/polymtl_class.jpg" alt="A classroom at Polytechnique Montréal" width="400"/>
+<img src="https://storage-api.aiseason.net/season-images/2023-08-26-Montreal/polymtl_class.jpg" alt="A classroom at Polytechnique Montréal" width="400" height="300" loading="lazy" decoding="async"/>
 
 I also sat in on two courses related to my field and interests. PolyMTL's courses are so varied that I felt I had nothing to lose by listening, and it was good practice for my English.
 

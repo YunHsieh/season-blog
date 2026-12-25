@@ -52,8 +52,10 @@ helper.register('articles_in', function (locale) {
 });
 helper.register('json_ld', function () {
   const p = this.page, person = {'@type': 'Person', name: hexo.config.author, url: absolute('about/')};
+  const rawImg = p['header-img'] || hexo.config['header-img'];
+  const img = rawImg ? (/^https?:\/\//.test(rawImg) ? rawImg : absolute(rawImg.replace(/^\//, ''))) : undefined;
   const data = p.__post
-    ? {'@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date.format('YYYY-MM-DD'), inLanguage: this.locale_of(), mainEntityOfPage: this.page_url(), author: person}
+    ? {'@type': 'BlogPosting', headline: p.title, description: p.description, image: img, datePublished: p.date.format('YYYY-MM-DD'), dateModified: (p.updated || p.date).format('YYYY-MM-DD'), inLanguage: this.locale_of(), mainEntityOfPage: this.page_url(), author: person}
     : {'@type': 'WebSite', name: hexo.config.title, url: absolute(LOCALES[this.locale_of()].home), inLanguage: this.locale_of(), author: person};
   return JSON.stringify({'@context': 'https://schema.org', ...data}).replace(/</g, '\\u003c');
 });
@@ -72,7 +74,13 @@ hexo.extend.filter.register('template_locals', locals => {
 
 // One sitemap with every language. Two installed plugins both register "sitemap", so which one ran was random; this replaces them.
 hexo.extend.generator.register('sitemap', site => {
-  const links = page => translations(site, page).map(t => `\n    <xhtml:link rel="alternate" hreflang="${t.locale}" href="${absolute(t.path)}"/>`).join('');
+  const links = page => {
+    const list = translations(site, page);
+    if (!list.length) return '';
+    const fallback = list.find(t => t.locale === FALLBACK) || list[0];
+    return [...list.map(t => [t.locale, t.path]), ['x-default', fallback.path]]
+      .map(([lang, path]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${absolute(path)}"/>`).join('');
+  };
   const url = (path, page, date) => `  <url>\n    <loc>${absolute(path)}</loc>${date ? `\n    <lastmod>${date}</lastmod>` : ''}${links(page)}\n  </url>`;
   const list = [url('', {pair: 'home'}), ...pagesOf(site).filter(p => p.layout !== '404' && p.sitemap !== false && /(\.html|\/)$/.test(p.path))
     .map(p => url(clean(p.path), p, p.layout === 'post' ? p.date.format('YYYY-MM-DD') : ''))];
