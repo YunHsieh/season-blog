@@ -105,7 +105,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
           style={oneDark}
           language={language}
           PreTag="div"
-          className="rounded-lg !my-0"
+          className="rounded-lg my-0!"
           showLineNumbers={true}
           {...props}
         >
@@ -326,7 +326,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
           src={src}
           alt={alt}
           title={title}
-          className="max-w-full h-auto rounded-lg border shadow-sm"
+          className="max-w-full h-auto rounded-lg border shadow-xs"
           loading="lazy"
           {...props}
         />
@@ -391,7 +391,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
     // Keyboard shortcuts
     kbd: ({ children, ...props }: any) => (
       <kbd 
-        className="px-2 py-1 text-xs font-mono bg-muted border border-border rounded shadow-sm"
+        className="px-2 py-1 text-xs font-mono bg-muted border border-border rounded shadow-xs"
         {...props}
       >
         {children}

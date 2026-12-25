@@ -9,7 +9,7 @@ import mermaid from 'mermaid';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import { useAppDispatch } from '../hooks/useAppDispatch';
 import { useAppSelector } from '../hooks/useAppSelector';
-import { fetchNotes, fetchFolders, Note } from '../store/slices/notesSlice';
+import { fetchNotes, Note } from '../store/slices/notesSlice';
 import {format, parseISO} from "date-fns";
 
 const Notes = () => {
@@ -157,7 +157,7 @@ const Notes = () => {
             variant="ghost"
             size="sm"
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="h-6 w-6 md:h-8 md:w-8 p-0 flex-shrink-0"
+            className="h-6 w-6 md:h-8 md:w-8 p-0 shrink-0"
           >
             {sidebarCollapsed ? <ChevronRight className="h-3 w-3 md:h-4 md:w-4" /> : <ChevronLeft className="h-3 w-3 md:h-4 md:w-4" />}
           </Button>

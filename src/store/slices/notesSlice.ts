@@ -25,7 +25,7 @@ const api = axios.create({
 });
 
 // Helper function to determine error type and message
-const getErrorInfo = (error: AxiosError) => {
+const getErrorInfo = (error: AxiosError<{ message?: string }>) => {
     if (!error.response) {
         // Network error
         return {
@@ -83,7 +83,7 @@ Thank you for your patience! 🙏`,
 
 
 // Async thunk for fetching notes from your API
-export const fetchNotes = createAsyncThunk<Note[], void, { rejectValue: string }>(
+export const fetchNotes = createAsyncThunk<Note[], void, { rejectValue: { message: string; type: 'network' | 'server' | 'unknown' } }>(
     'notes/fetchNotes',
     async (_, { rejectWithValue }) => {
       try {

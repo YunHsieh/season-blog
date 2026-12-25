@@ -40,7 +40,7 @@ const Timeline = ({ items }: TimelineProps) => {
               
               {/* Content Card - full width on mobile */}
               <div className={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:pr-8 md:text-right' : 'md:pl-8 md:text-left'} text-left`}>
-                <div className="bg-card border rounded-xl p-4 md:p-6 shadow-sm group-hover:shadow-lg group-hover:bg-accent/20 transition-smooth">
+                <div className="bg-card border rounded-xl p-4 md:p-6 shadow-xs group-hover:shadow-lg group-hover:bg-accent/20 transition-smooth">
                   <div className="mb-3">
                     <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded">
                       {item.fullDate}

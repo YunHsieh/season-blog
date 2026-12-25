@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github, Star, Eye, GitFork } from "lucide-react";
+import { ExternalLink, Star, Eye, GitFork } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
 
 const Tools = () => {
   const projects = [
@@ -177,7 +179,7 @@ const Tools = () => {
                   </Button>
                   <Button size="sm" variant="outline" asChild>
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github size={14} />
+                      <FontAwesomeIcon icon={faGithub} style={{ width: 14, height: 14 }} />
                     </a>
                   </Button>
                 </div>

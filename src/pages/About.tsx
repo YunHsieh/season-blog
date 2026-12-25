@@ -348,7 +348,7 @@ const About = () => {
                     
                     <div className="flex gap-6">
                       {/* Period badge */}
-                      <div className="flex-shrink-0">
+                      <div className="shrink-0">
                         <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-glow">
                           <Building size={20} />
                         </div>
@@ -410,7 +410,7 @@ const About = () => {
                                     <ul className="space-y-2">
                                       {job.achievements.map((achievement, achievementIndex) => (
                                           <li key={achievementIndex} className="flex items-start gap-2 text-sm">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                                             <span className="text-muted-foreground">{achievement}</span>
                                           </li>
                                       ))}
@@ -425,7 +425,7 @@ const About = () => {
                                     <ul className="space-y-2">
                                       {job.keyResponsibilities.map((keyResp, keyRespIndex) => (
                                           <li key={keyRespIndex} className="flex items-start gap-2 text-sm">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                                             <span className="text-muted-foreground">{keyResp}</span>
                                           </li>
                                       ))}
@@ -466,7 +466,7 @@ const About = () => {
                     
                     <div className="flex gap-6">
                       {/* Period badge */}
-                      <div className="flex-shrink-0">
+                      <div className="shrink-0">
                         <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-glow">
                           <Building size={20} />
                         </div>
