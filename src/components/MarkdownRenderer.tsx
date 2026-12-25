@@ -1,5 +1,6 @@
 import { memo, useEffect, useId, useState } from "react";
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { useTheme } from "next-themes";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -51,24 +52,26 @@ const CopyButton = ({ text }: { text: string }) => {
 };
 
 // Mermaid is large, so it is only loaded for notes that have a diagram.
-const loadMermaid = () =>
-  import("mermaid").then(({ default: mermaid }) => {
+// Plain `mermaid` 13 no longer has the hand-drawn look, math and click actions; this package does.
+const loadMermaid = (theme: "dark" | "default") =>
+  import("@mermaid-js/mermaid-max").then(({ default: mermaid }) => {
     mermaid.initialize({
       startOnLoad: false,
-      theme: "dark",
+      theme,
       securityLevel: "loose",
-      look: "handDrawn",
+      handDrawn: true,
     });
     return mermaid;
   });
 
 const MermaidDiagram = ({ code }: { code: string }) => {
   const id = `mermaid-${useId().replace(/\W/g, "")}`;
+  const theme = useTheme().resolvedTheme === "dark" ? "dark" : "default";
   const [result, setResult] = useState<{ svg?: string; error?: string }>({});
 
   useEffect(() => {
     let cancelled = false;
-    loadMermaid()
+    loadMermaid(theme)
       .then((mermaid) => mermaid.render(id, code))
       .then(({ svg }) => !cancelled && setResult({ svg }))
       .catch((error) => {
@@ -80,7 +83,7 @@ const MermaidDiagram = ({ code }: { code: string }) => {
     return () => {
       cancelled = true;
     };
-  }, [id, code]);
+  }, [id, code, theme]);
 
   return (
     <div className="relative group my-6">
