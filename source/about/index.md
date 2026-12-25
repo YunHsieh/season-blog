@@ -1,5 +1,7 @@
 ---
 layout: "about"
+locale: en
+pair: about
 title: "About"
 header-img: "img/header_img/home-bg.jpg"
 description: "A young and fast learner who has a passion for exploring new technologies. \n

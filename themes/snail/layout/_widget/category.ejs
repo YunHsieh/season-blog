@@ -4,7 +4,7 @@
     <div class="widget">
       <ul>
         <% site.categories.map(function(category){ %>
-          <a href="categories/#<%= category.name %>"><li><%= category.name %></li></a>
+          <a href="<%= config.root %>categories/#<%= category.name %>"><li><%= category.name %></li></a>
         <% }) %>
       </ul>
     </div>

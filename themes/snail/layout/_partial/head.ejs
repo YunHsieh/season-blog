@@ -4,7 +4,7 @@
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="baidu-site-verification" content="093lY4ziMu" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-    <meta name="description" content="<%= config.description %>">
+    <meta name="description" content="<%= page.summary || (page.__post && page.description) || config.description %>">
     <meta name="keyword"  content="<%= config.keyword %>">
     <link rel="shortcut icon" href="<%= config.root %>img/avatar.jpg">
     <!-- Place this tag in your head or just before your close body tag. -->
@@ -12,13 +12,23 @@
     <!--<link href='http://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>-->
     <title>
         <% if (page.title) { %>
-          <%= page.title + ' - ' + config.SEOTitle %>
+          <%= page.title === config.title ? config.SEOTitle : page.title + ' - ' + config.SEOTitle %>
         <% } else{%>
           <%= config.SEOTitle %>
         <% } %>
     </title>
 
-    <link rel="canonical" href="<%= config.url + config.root + (page.path||'').replace('index.html', '') %>">
+    <link rel="canonical" href="<%= page_url() %>">
+    <%- hreflang_links() %>
+    <meta property="og:type" content="<%= page.__post ? 'article' : 'website' %>">
+    <meta property="og:site_name" content="<%= config.title %>">
+    <meta property="og:title" content="<%= page.title || config.title %>">
+    <meta property="og:description" content="<%= page.summary || (page.__post && page.description) || config.description %>">
+    <meta property="og:url" content="<%= page_url() %>">
+    <meta property="og:locale" content="<%= og_locale() %>">
+    <meta property="og:image" content="<%= config.url + config.root + config['header-img'] %>">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json"><%- json_ld() %></script>
 
     <!-- Bootstrap Core CSS -->
     <%- css('css/bootstrap.min.css') %>
