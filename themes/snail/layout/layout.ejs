@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= locale_of() %>">
 
 <!-- Head tag -->
 <%- partial('_partial/head') %>
@@ -45,6 +45,9 @@
     <!--<script size="50" alpha='0.3' zIndex="-999" src="/js/ribbonStatic.js"></script>-->
     <% if(config['color_theme'] != 'star'){ %>
         <script src="/js/ribbonDynamic.js"></script>
+    <% } %>
+    <% if(config.visit_log){ %>
+        <script src="<%= config.root %>js/visit.js?v=1.0.0" data-url="<%= config.visit_log %>" defer></script>
     <% } %>
 </body>
 

@@ -1,10 +1,10 @@
 <!-- Friends Blog -->
 <% if(config.friends) { %>
 <h5>FRIENDS</h5>
-<ul class="list-inline">
+<ul>
 
-    <% config.friends.forEach(function(friend){ %>
-        <li><a href="<%= friend.href %>" target="_blank"><%= friend.title %></a></li>
+    <% (locale_of() === 'en' && config.friends_en || config.friends).forEach(function(friend){ %>
+        <li><a href="<%= friend.href %>" target="_blank" rel="noopener" data-friend><%= friend.title %></a></li>
     <% }); %>
 </ul>
 <% }%>

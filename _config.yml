@@ -11,7 +11,7 @@ timezone:
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: https://iseason.net       # Note: don't forget to modify the CNAME file to your url
+url: https://www.aiseason.net       # Note: don't forget to modify the CNAME file to your url
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
@@ -40,8 +40,10 @@ anchorjs: true                          # if you want to customize anchor. check
 # Baidu Analytics
 # ba_track_id: 4cc1f2d8f3067386cc5cdb626a202900
 # Google Analytics
-ga_track_id: 'UA-XXXXXXXX-X'          # Format: UA-xxxxxx-xx
-ga_domain: yoursite
+# ga_track_id: 'UA-XXXXXXXX-X'          # Format: UA-xxxxxx-xx
+# ga_domain: yoursite
+# Visit log: where visits come from and which page they open (themes/snail/source/js/visit.js). Remove this line to turn it off.
+visit_log: https://water.aiseason.net/hit/www
 
 # Sidebar settings
 sidebar: true                      # whether or not using Sidebar.
@@ -52,10 +54,10 @@ widgets:
 - featured-tags
 - category
 - search
+- friends-blog
 # - archive
 # - visitor
 # - recent-posts
-# - friends-blog
 
 ## Search
 search:
@@ -76,12 +78,33 @@ featured-condition-size: 0              # A tag will be featured if the size of 
 
 
 ## Friends
-# friends: [
-#     {
-#         title: "Dusign's Blog",
-#         href: "https://blog.csdn.net/d_Nail"
-#     }
-# ]
+friends:
+- title: 淨水器與濾芯圖解
+  href: https://water.aiseason.net/articles/tds/
+- title: 免費英文程度測驗
+  href: https://4d-english.aiseason.net/
+- title: Jerry's Blog
+  href: https://jerry-blog.aiseason.net/
+friends_en:
+- title: Water filters explained
+  href: https://water.aiseason.net/en/articles/ro-vs-uf/
+- title: Free English level test
+  href: https://4d-english.aiseason.net/
+- title: Jerry's Blog
+  href: https://jerry-blog.aiseason.net/
+
+# Menu, in this order
+menu:
+- title: About
+  path: about/
+- title: Posts
+  path: archive/
+- title: Categories
+  path: categories/
+- title: Photography
+  path: photography/
+- title: Tags
+  path: tags/
 
 math:
   enable: true
